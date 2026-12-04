@@ -1,0 +1,4 @@
+#define pup2_width 3
+#define pup2_height 4
+static unsigned char pup2_bits[] = {
+  0x02, 0x07, 0x07, 0x02, };

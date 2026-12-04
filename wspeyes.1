@@ -1,0 +1,67 @@
+.Dd $Mdocdate$
+.Dt WSPEYES 1
+.Os
+.Sh NAME
+.Nm wspeyes
+.Nd South Park eyes that follow the pointer, as a Wayland iconlet
+.Sh SYNOPSIS
+.Nm
+.Op Fl d Ar display
+.Op Fl f Ar face
+.Op Fl p Ar color
+.Op Fl t Ar msec
+.Sh DESCRIPTION
+.Nm
+shows Kenny, Kyle, Stan or Cartman in the icon of a window that stays
+minimized, looking at the pointer.
+If the pointer doesn't move for a while, he dozes off, and he wakes up when
+it moves again.
+Activating the icon, for example by double-clicking it, switches to the next
+one, whose name the window title gives.
+.Pp
+.Nm
+declares its window an iconlet, draws its icon and learns where the icon is
+through the draft
+.Sy xx-iconlet-v1
+protocol, and learns where the pointer is from cursor sessions of the
+.Sy ext-image-copy-capture-v1
+protocol, one per output.
+Without cursor sessions the dude looks straight ahead.
+Without
+.Sy xx-iconlet-v1
+it asks to be minimized after mapping and whenever its window is activated,
+and its icon, set through
+.Sy xdg-toplevel-icon-v1 ,
+shows the dude looking straight ahead.
+.Sh OPTIONS
+.Bl -tag -width Ds
+.It Fl d Ar display
+Connect to the Wayland display socket
+.Ar display ,
+a name in
+.Ev XDG_RUNTIME_DIR
+or an absolute path, instead of the one in
+.Ev WAYLAND_DISPLAY .
+.It Fl f Ar face
+Show
+.Ql kenny ,
+.Ql kyle ,
+.Ql stan
+or
+.Ql cartman ;
+one picked at random by default.
+.It Fl p Ar color
+The color of the pupils; black by default.
+Colors are X11 color names, like
+.Ql steelblue ,
+or specifications, like
+.Ql #4682b4 .
+.It Fl t Ar msec
+Milliseconds between steps of dozing off; 125 by default.
+The dude dozes off after 480 steps without the pointer moving, and his eyes
+take seven steps to close or open.
+.El
+.Sh SEE ALSO
+.Lk https://github.com/roblillack/iconlets
+.Sh AUTHORS
+speyes was written by Audin Malmin, after wmeyes by Bryan Feir.
