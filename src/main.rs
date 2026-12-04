@@ -26,9 +26,8 @@ use iconlets::protocol::{
 };
 use iconlets::{Image, parse_color};
 use smithay_client_toolkit::{
-    compositor::{CompositorHandler, CompositorState},
-    delegate_compositor, delegate_output, delegate_pointer, delegate_registry, delegate_seat,
-    delegate_shm, delegate_xdg_shell, delegate_xdg_window,
+    compositor::{CompositorHandler, CompositorState, FrameCallbackData},
+    delegate_dispatch2, delegate_registry,
     output::{OutputHandler, OutputState},
     reexports::{
         calloop::{
@@ -250,7 +249,8 @@ impl Canvas {
 
         self.surface.set_buffer_scale(scale);
         self.surface.damage_buffer(0, 0, w as i32, h as i32);
-        self.surface.frame(qh, self.surface.clone());
+        self.surface
+            .frame(qh, FrameCallbackData(self.surface.clone()));
         buffer
             .attach_to(&self.surface)
             .unwrap_or_else(|e| die(format!("buffer attach: {e}")));
@@ -892,13 +892,7 @@ impl Dispatch<xx_icon_surface_v1::XxIconSurfaceV1, ()> for App {
     }
 }
 
-delegate_compositor!(App);
-delegate_output!(App);
-delegate_seat!(App);
-delegate_pointer!(App);
-delegate_shm!(App);
-delegate_xdg_shell!(App);
-delegate_xdg_window!(App);
+delegate_dispatch2!(App);
 delegate_registry!(App);
 
 fn connect(display: Option<&str>) -> Connection {
