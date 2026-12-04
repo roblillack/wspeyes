@@ -10,6 +10,8 @@ While pre-1.0, the minor version is bumped for breaking changes.
 
 ## [Unreleased] - ReleaseDate
 
+## [0.1.0] - 2026-12-04
+
 First release.
 
 ### Added
@@ -26,4 +28,5 @@ First release.
 - Options `-d display`, `-f face`, `-p color` and `-t msec`, and a man page.
 
 <!-- next-url -->
-[Unreleased]: https://github.com/roblillack/wspeyes/commits/HEAD
+[Unreleased]: https://github.com/roblillack/wspeyes/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/roblillack/wspeyes/commits/v0.1.0
